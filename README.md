@@ -1,5 +1,7 @@
 # EX-NO14-HASH-ALGORITHM
-
+# Name : Dinesh V
+# Reg no : 212224040076
+# Date : 05.12.2026
 ## AIM:
 To implement HASH ALGORITHM
 
@@ -27,9 +29,44 @@ To implement HASH ALGORITHM
 
 
 ## Program:
+```
+#include <stdio.h>
 
+void computeHash(char message[], unsigned char *hash)
+{
+    *hash = 0;
+    for (int i = 0; message[i] != '\0'; i++)
+        *hash = (*hash ^ message[i]) + message[i];
+}
+
+int main()
+{
+    char message[256];
+    unsigned char hash;
+    unsigned int received;
+
+    printf("Enter the message: ");
+    scanf("%255s", message);
+
+    computeHash(message, &hash);
+
+    printf("Computed Hash (in hex): %02x\n", hash);
+
+    printf("Enter the received hash (in hex): ");
+    scanf("%x", &received);
+
+    if (hash == received)
+        printf("Hash verification successful. Message is unchanged.\n");
+    else
+        printf("Hash verification failed. Message has been altered.\n");
+
+    return 0;
+}
+```
 
 ## Output:
+
+<img width="820" height="201" alt="image" src="https://github.com/user-attachments/assets/2218e3f1-2620-4e17-96b5-19e125f84c18" />
 
 ## Result:
 The program is executed successfully.
